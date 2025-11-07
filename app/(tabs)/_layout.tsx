@@ -1,33 +1,102 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Text } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        tabBarActiveTintColor: '#2E7D32',
+        tabBarInactiveTintColor: '#666',
+        headerShown: true,
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: 'white',
+          borderTopColor: '#e5e5e5',
+        },
+        headerStyle: {
+          backgroundColor: 'white',
+        },
+        headerTintColor: '#212121',
+        headerTitleStyle: {
+          fontWeight: 'bold',
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Негізгі',
+          tabBarIcon: ({ color, focused }) => (
+            <Text style={{
+              fontSize: focused ? 26 : 24,
+              color,
+              fontWeight: focused ? 'bold' : 'normal'
+            }}>
+              🎨
+            </Text>
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="about"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Бояу туралы',
+          tabBarIcon: ({ color, focused }) => (
+            <Text style={{
+              fontSize: focused ? 26 : 24,
+              color,
+              fontWeight: focused ? 'bold' : 'normal'
+            }}>
+              📖
+            </Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="types"
+        options={{
+          title: 'Материалдар',
+          tabBarIcon: ({ color, focused }) => (
+            <Text style={{
+              fontSize: focused ? 26 : 24,
+              color,
+              fontWeight: focused ? 'bold' : 'normal'
+            }}>
+              🧱
+            </Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="usage"
+        options={{
+          title: 'Қолданыс',
+          tabBarIcon: ({ color, focused }) => (
+            <Text style={{
+              fontSize: focused ? 26 : 24,
+              color,
+              fontWeight: focused ? 'bold' : 'normal'
+            }}>
+              🏛️
+            </Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="experiment"
+        options={{
+          title: 'Әдістер',
+          tabBarIcon: ({ color, focused }) => (
+            <Text style={{
+              fontSize: focused ? 26 : 24,
+              color,
+              fontWeight: focused ? 'bold' : 'normal'
+            }}>
+              ⚗️
+            </Text>
+          ),
         }}
       />
     </Tabs>
